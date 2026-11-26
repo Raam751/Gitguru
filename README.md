@@ -32,11 +32,26 @@ npx tsc --noEmit
 npm run build
 ```
 
-## Publish on GitHub Pages
+## Publish on Cloudflare Pages
 
-Create `Raam751/Gitguru`, push this project, and select **GitHub Actions** in Settings → Pages. The deployment workflow builds the static `out/` directory for `https://raam751.github.io/Gitguru`.
+Connect `Raam751/Gitguru` in Cloudflare Pages with:
 
-Set `SITE_URL` to your deployment URL when building elsewhere. The optional account backend is off unless `NEXT_PUBLIC_ACCOUNT_API_URL` is set. To enable it, provision your own database and secrets following `worker/README.md`; the checked-in database ID is a placeholder.
+- Production branch: `main`
+- Framework preset: None (this is a static Next.js export)
+- Build command: `npm run build`
+- Build output directory: `out`
+- Environment variable `NODE_VERSION`: `24`
+- Environment variable `SITE_URL`: `https://gitguru.raamtichkule.tech`
+
+Add `gitguru.raamtichkule.tech` in the Pages project's Custom domains section,
+then add the CNAME record Cloudflare provides at your existing DNS provider.
+Do not set `GITHUB_ACTIONS` or `GITHUB_PAGES_CUSTOM_DOMAIN` on Cloudflare.
+
+The optional account backend is off unless `NEXT_PUBLIC_ACCOUNT_API_URL` is set.
+To enable it, provision your own database and secrets following `worker/README.md`.
+The checked-in database ID is a placeholder.
+
+The GitHub Pages deployment workflow is retained for manual use only.
 
 ## Maintainer notes
 
