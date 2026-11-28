@@ -1,12 +1,16 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Cloud } from "lucide-react";
+import { Cloud, UserRound } from "lucide-react";
 import { useLanguage } from "~/contexts/LanguageContext";
 import { LANGUAGES, type Language } from "~/lib/languages";
 import { useGameContext } from "~/contexts/GameContext";
+import { useAuth } from "~/contexts/AuthContext";
+import { useAccountDialog } from "~/components/account/AccountDialog";
 export function Navbar({ showLevelInfo = false }: { showLevelInfo?: boolean }) {
     const pathname = usePathname();
+    const auth = useAuth();
+    const { openAccount } = useAccountDialog();
     const { language, setLanguage, t } = useLanguage();
     const { currentStage, currentLevel } = useGameContext();
     return (
@@ -31,6 +35,15 @@ export function Navbar({ showLevelInfo = false }: { showLevelInfo?: boolean }) {
                         </Link>
                     ))}
                 </nav>
+                {auth.enabled && (
+                    <button
+                        type="button"
+                        onClick={openAccount}
+                        className="flex items-center gap-2 rounded-xl bg-sky-700 px-4 py-3 font-semibold text-white hover:bg-sky-800">
+                        <UserRound className="h-5 w-5" aria-hidden="true" />
+                        {auth.signedIn ? `Account: ${auth.username}` : "Log in / Sign up"}
+                    </button>
+                )}
                 <label className="flex items-center gap-2 text-sm font-semibold">
                     Language
                     <select

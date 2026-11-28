@@ -55,7 +55,7 @@ export default function Home() {
                             </Link>
                         </div>
                         <p className="mt-5 text-sm text-slate-600">
-                            No account needed. Your learning progress stays in this browser.
+                            Start without an account, or sign in to sync your lesson progress.
                         </p>
                     </div>
                     <div className="relative rounded-[2rem] border-2 border-sky-200 bg-white p-7 shadow-[0_12px_0_#c4e7fa] sm:rotate-2">

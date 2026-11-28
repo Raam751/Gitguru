@@ -25,12 +25,6 @@
 			"database_id": "557e9657-5ddc-46c2-b19e-934d6b0a946a",
 			"migrations_dir": "migrations",
 		},
-		{
-			"binding": "gitguru_accounts",
-			"database_name": "gitguru-accounts",
-			"database_id": "557e9657-5ddc-46c2-b19e-934d6b0a946a",
-			"remote": true
-		},
 	],
 	// Layer one of the login defence: per-location, zero added latency, free. Deliberately
 	// permissive — Cloudflare documents these counters as eventually consistent and not an
