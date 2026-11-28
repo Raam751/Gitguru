@@ -99,7 +99,10 @@ function SignInForm({ mode, onDone }: { mode: "signIn" | "register"; onDone: () 
                 <Input
                     id={`${mode}-username`}
                     value={username}
-                    onChange={event => setUsername(event.target.value)}
+                    onChange={event => {
+                        setUsername(event.target.value);
+                        setError(null);
+                    }}
                     autoComplete="username"
                     autoCapitalize="none"
                     spellCheck={false}
@@ -114,7 +117,10 @@ function SignInForm({ mode, onDone }: { mode: "signIn" | "register"; onDone: () 
                 <PasswordInput
                     id={`${mode}-password`}
                     value={password}
-                    onChange={event => setPassword(event.target.value)}
+                    onChange={event => {
+                        setPassword(event.target.value);
+                        setError(null);
+                    }}
                     autoComplete={mode === "register" ? "new-password" : "current-password"}
                     minLength={8}
                     required

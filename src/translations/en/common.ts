@@ -164,16 +164,14 @@ const common = {
     "account.signIn": "Sign in",
     "account.account": "Account",
     "account.title": "Save your progress",
-    "account.description":
-        "An account is optional. Everything you have played is already saved on this device — an account just lets you pick it up on another one.",
+    "account.description": "Save your lesson progress across devices.",
     "account.tab.signIn": "Sign in",
     "account.tab.register": "Create account",
     "account.username": "Username",
-    "account.usernameHint": "3–20 characters: letters, numbers, hyphens and underscores.",
+    "account.usernameHint": "3–20 characters: letters, numbers, - or _.",
     "account.password": "Password",
     "account.passwordHint": "At least 8 characters.",
-    "account.noRecoveryWarning":
-        "There is no email and no password reset. If you forget your password, the account cannot be recovered — so pick something you will remember, or write it down.",
+    "account.noRecoveryWarning": "Save your password — forgotten passwords cannot be reset.",
     "account.signInAction": "Sign in",
     "account.registerAction": "Create account",
     "account.continueWithout": "Keep playing without an account",
@@ -332,8 +330,7 @@ const common = {
         "Scores come from saved progress and are not verified, so treat the board as friendly competition.",
     "leaderboard.updated": "Updated {time}",
     "nav.leaderboard": "Leaderboard",
-    "account.leaderboardNotice":
-        "Your username and score appear on the public leaderboard. You can hide yourself there at any time.",
+    "account.leaderboardNotice": "Your username and score are public. You can opt out on the leaderboard.",
 
     // Leaderboard: arcade boards, profiles and rivals.
     "leaderboard.tab.xp": "XP",
