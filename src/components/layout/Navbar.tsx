@@ -25,6 +25,7 @@ export function Navbar({ showLevelInfo = false }: { showLevelInfo?: boolean }) {
                         ["/", "Lessons"],
                         ["/playground", t("nav.playground")],
                         ["/practice", "Practice"],
+                        ["/explore", "Explore"],
                     ].map(([href, label]) => (
                         <Link
                             key={href}

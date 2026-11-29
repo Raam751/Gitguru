@@ -1,3 +1,4 @@
+import { isAcceptablePassword } from "./passwordPolicy";
 /**
  * Gitguru's optional account API.
  *
@@ -11,15 +12,7 @@
  * being the real game client.
  */
 
-import {
-    DUMMY_HASH,
-    PASSWORD_MAX_LENGTH,
-    PASSWORD_MIN_LENGTH,
-    createSessionToken,
-    hashPassword,
-    hashSessionToken,
-    verifyPassword,
-} from "./crypto";
+import { PASSWORD_MAX_LENGTH, DUMMY_HASH, createSessionToken, hashPassword, hashSessionToken, verifyPassword } from "./crypto";
 import { clientIp, errorResponse, handlePreflight, isQuotaExhausted, json, noContent, nowSeconds } from "./http";
 import { foldEvents } from "./ledger";
 import { checkUsername } from "./moderation/username";
@@ -29,38 +22,6 @@ import { isKnownLevel } from "./catalog";
 import { MAX_BODY_BYTES, validateSyncRequest } from "./validate";
 import type { Env, SyncResponse } from "./types";
 import * as db from "./db";
-
-/** A reject list of the most-guessed passwords. Short on purpose: a long list belongs elsewhere. */
-const COMMON_PASSWORDS = new Set([
-    "password",
-    "password1",
-    "password123",
-    "12345678",
-    "123456789",
-    "1234567890",
-    "qwertyui",
-    "qwerty123",
-    "iloveyou",
-    "princess",
-    "sunshine",
-    "football",
-    "baseball",
-    "welcome1",
-    "admin123",
-    "letmein1",
-    "passwort",
-    "gitguru",
-    "git12345",
-]);
-
-function isAcceptablePassword(password: unknown): password is string {
-    if (typeof password !== "string") return false;
-    if (password.length < PASSWORD_MIN_LENGTH || password.length > PASSWORD_MAX_LENGTH) return false;
-    if (COMMON_PASSWORDS.has(password.toLowerCase())) return false;
-    // One character repeated is long but not a password.
-    if (/^(.)\1*$/.test(password)) return false;
-    return true;
-}
 
 /**
  * Read a JSON body, refusing oversized ones before parsing.
