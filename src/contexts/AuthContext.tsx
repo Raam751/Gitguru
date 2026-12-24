@@ -115,6 +115,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const flushTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const inFlight = useRef(false);
     const failureCount = useRef(0);
+    // An idle tab should not upload its old position just because it becomes hidden.
+    const syncedCursor = useRef<string | null>(null);
+    if (syncedCursor.current === null) {
+        const initial = progressManager.getProgress();
+        syncedCursor.current = `${toStageId(initial.currentStage)}/${initial.currentLevel}`;
+    }
     /** The star results the server last reported, so only genuine improvements are uploaded. */
     const serverStars = useRef<Record<string, number>>({});
 
@@ -132,6 +138,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const adopt = useCallback(
         (state: api.ServerState) => {
+            syncedCursor.current = `${toStageId(state.currentStage)}/${state.currentLevel}`;
             serverStars.current = { ...(state.levelStars ?? {}) };
             progressManager.applyServerState(state);
             // The navbar purse and anything else reading progress outside React state listens for
@@ -165,7 +172,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             }
             const hasNewStars = Object.keys(newStars).length > 0;
 
-            if (queue.length === 0 && !hasNewStars && !options.force) {
+            const cursor = `${toStageId(progress.currentStage)}/${progress.currentLevel}`;
+            if (queue.length === 0 && !hasNewStars && !options.force && syncedCursor.current === cursor) {
                 setStatus("synced");
                 return;
             }
@@ -230,7 +238,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                         ]);
                     }
 
-                    adopt(result.state);
+                    // A slower response must not move the player back after Next.
+                    const latest = progressManager.getProgress();
+                    adopt({
+                        ...result.state,
+                        currentStage: toStageId(latest.currentStage),
+                        currentLevel: latest.currentLevel,
+                    });
+                    syncedCursor.current = cursor;
                 }
 
                 failureCount.current = 0;

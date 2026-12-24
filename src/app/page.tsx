@@ -7,6 +7,7 @@ import { useGameContext } from "~/contexts/GameContext";
 import { useLanguage } from "~/contexts/LanguageContext";
 import { difficulties, getAvailableStagesForDifficulty } from "~/config/difficulties";
 import { ProgressManager } from "~/models/ProgressManager";
+import { resumeLesson } from "~/lib/resumeLesson";
 import { ClientOnly } from "~/components/ClientOnly";
 
 export default function Home() {
@@ -19,6 +20,9 @@ export default function Home() {
         window.addEventListener(ProgressManager.CHANGE_EVENT, refresh);
         return () => window.removeEventListener(ProgressManager.CHANGE_EVENT, refresh);
     }, [progressManager]);
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
+    const resume = mounted ? resumeLesson(progress) : null;
     const stages = levelManager.getAllStages(t);
     const available = getAvailableStagesForDifficulty(currentDifficulty);
     return (
@@ -44,9 +48,9 @@ export default function Home() {
                         </p>
                         <div className="mt-8 flex flex-wrap gap-4">
                             <Link
-                                href="/intro?stage=Intro&level=1"
+                                href={resume?.href ?? "/intro?stage=Intro&level=1"}
                                 className="rounded-2xl border-b-4 border-sky-900 bg-sky-700 px-6 py-4 font-bold text-white hover:bg-sky-800">
-                                Start learning
+                                {resume ? `Continue · ${resume.stage} · Lesson ${resume.level}` : "Start learning"}
                             </Link>
                             <Link
                                 href="/playground"

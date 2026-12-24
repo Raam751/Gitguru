@@ -466,9 +466,6 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     setShouldShowStoryDialog(true);
                 }
 
-                // Sync URL with the new level state
-                syncURLWithCurrentLevel();
-
                 return { stageId, levelId };
             } else {
                 // Handle case where there's no next level in current difficulty - redirect to home immediately
@@ -588,9 +585,6 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
         // Close any open editor when resetting all progress
         setIsLevelFileEditorOpen(false);
-
-        // Update URL to reflect reset
-        syncURLWithCurrentLevel();
     };
 
     // Get all editable files

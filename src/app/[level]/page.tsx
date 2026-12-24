@@ -88,7 +88,7 @@ function LevelPageContent() {
 
     const searchParams = useSearchParams();
 
-    const levelParamProcessedRef = useRef(false);
+    const processedQuery = useRef<string | null>(null);
     const { t } = useLanguage();
     const [showHints, setShowHints] = useState(false);
     const [editableFiles, setEditableFiles] = useState<Array<{ name: string; path: string }>>([]);
@@ -278,40 +278,21 @@ function LevelPageContent() {
         }
     };
 
-    // Handle URL query parameters for level selection - HIGHEST PRIORITY
+    // Apply each incoming link once. Next changes state before the router replaces the old query.
     useEffect(() => {
-        if (typeof window !== "undefined") {
-            const stageParam = searchParams.get("stage");
-            const levelParam = searchParams.get("level");
-
-            if (stageParam && levelParam) {
-                const levelNum = parseInt(levelParam);
-                if (!isNaN(levelNum)) {
-                    // Check if level exists
-                    const levelExists = levelManager.getLevel(stageParam, levelNum);
-                    if (levelExists) {
-                        // Always call handleLevelFromUrl to ensure terminal is correctly initialized
-                        // The function already checks if an update is needed internally
-                        console.log(`Loading level from URL: ${stageParam}-${levelNum}`);
-                        handleLevelFromUrl(stageParam, levelNum);
-                        setUrlParamsProcessed(true);
-                        levelParamProcessedRef.current = true;
-                    }
-                }
-            } else {
-                // No URL params, load from localStorage and sync URL
-                console.log("No URL params found, loading from localStorage");
-                const progress = progressManager.getProgress();
-                if (progress.currentStage && progress.currentLevel) {
-                    // Always call to ensure terminal is correctly initialized
-                    handleLevelFromUrl(progress.currentStage, progress.currentLevel);
-                }
-                setUrlParamsProcessed(true);
-                // Sync URL to match current state
-                syncURLWithCurrentLevel();
-            }
+        const query = searchParams.toString();
+        if (processedQuery.current === query) return;
+        processedQuery.current = query;
+        const stage = searchParams.get("stage");
+        const level = Number(searchParams.get("level"));
+        if (stage && Number.isInteger(level) && levelManager.getLevel(stage, level)) {
+            handleLevelFromUrl(stage, level);
+        } else {
+            const saved = progressManager.getProgress();
+            handleLevelFromUrl(saved.currentStage, saved.currentLevel);
         }
-    }, [searchParams, levelManager, handleLevelFromUrl, progressManager, syncURLWithCurrentLevel]);
+        setUrlParamsProcessed(true);
+    }, [searchParams, levelManager, handleLevelFromUrl, progressManager]);
 
     // Sync URL after level changes (including next level)
     useEffect(() => {
@@ -341,14 +322,6 @@ function LevelPageContent() {
     // Get double XP info
     const isDoubleXpActive = progressManager.isDoubleXpActive();
     const doubleXpHoursLeft = progressManager.getDoubleXpRemainingHours();
-
-    // Reset URL params state when the component unmounts
-    useEffect(() => {
-        return () => {
-            setUrlParamsProcessed(false);
-            levelParamProcessedRef.current = false;
-        };
-    }, []);
 
     // Update editable files when terminal output changes (indicator of file system changes)
     const updateEditableFiles = useCallback(() => {
